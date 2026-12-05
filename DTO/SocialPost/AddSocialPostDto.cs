@@ -2,7 +2,7 @@
 {
     public record AddSocialPostDto
     {
-        public string AuthorId { get; init; }
-        public string Text { get; init; }
+        public string AuthorId { get; set; }
+        public string Text { get; set; }
     }
 }

@@ -1,0 +1,57 @@
+﻿@page "/post"
+@using System.Security.Claims
+@using BusinessLogic.Services.Interfaces
+@using DTO.SocialPost
+@using DTO.UserManagement
+@using Microsoft.AspNetCore.Components.Authorization
+
+<h3>Post</h3>
+
+<EditForm FormName="SocialPostForm"
+          Model="@addPostDto"
+          OnValidSubmit="AddSocialPost">
+
+    <DataAnnotationsValidator />
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+
+        Username:
+        <InputText @bind-Value="addPostDto.Text" />
+
+        <button class="btn btn-primary" type="submit">
+            Post
+        </button>
+
+    </div>
+
+</EditForm>
+
+@code {
+    [Inject]
+    private ISocialPostService _socialPostService { get; set; } = default!;
+
+    [Inject]
+    private IAuthenticationService _authenticationService { get; set; } = default!;
+
+    [Inject]
+    NavigationManager _navigationManager { get; set; } = default!;
+
+    [Inject]
+    AuthenticationStateProvider _authenticationStateProvider { get; set; } = default!;
+
+    [SupplyParameterFromForm]
+    private AddSocialPostDto? addPostDto { get; set; } = new();
+
+    protected override async Task OnInitializedAsync() 
+    {
+        addPostDto?.AuthorId = await _authenticationService.GetCurrentUserId();
+    }
+
+    private async Task AddSocialPost()
+    {
+        if(addPostDto?.AuthorId != null && !string.IsNullOrEmpty(addPostDto.Text))
+        {
+            await _socialPostService.AddSocialPost(addPostDto);
+        }
+    }
+}

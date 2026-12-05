@@ -1,4 +1,5 @@
-﻿@inherits LayoutComponentBase
+﻿@using Microsoft.AspNetCore.Components.Authorization
+@inherits LayoutComponentBase
 
 <div class="page">
     <div class="sidebar">
@@ -6,13 +7,19 @@
     </div>
 
     <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+        
+            
+        <div class="top-row px-4" >
+            <AuthorizeView>
+            <AuthorizeView Context="auth">
+                    <p style="margin-top:10px;">@auth.User.Identity?.Name</p>
+                </AuthorizeView>
+            </AuthorizeView>
         </div>
-
         <article class="content px-4">
             @Body
         </article>
+            
     </main>
 </div>
 

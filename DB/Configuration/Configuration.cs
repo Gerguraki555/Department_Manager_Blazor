@@ -6,7 +6,9 @@ namespace Data.Configuration
     {
         public static ModelBuilder ApplyDbConfigurations(this ModelBuilder modelBuilder)
         {
-            return modelBuilder.ApplyConfiguration(new DepartmentUserConfiguration());
+            modelBuilder.ApplyConfiguration(new DepartmentUserConfiguration());
+            modelBuilder.ApplyConfiguration(new SocialPostsConfiguration());
+            return modelBuilder;
         }
 
     }

@@ -29,7 +29,10 @@
 
 @code {
     [Inject]
-    private IAuthenticationService AuthenticationService { get; set; } = default!;
+    private IAuthenticationService _authenticationService { get; set; } = default!;
+
+    [Inject] 
+    NavigationManager _navigationManager { get; set; } = default!;
 
     [SupplyParameterFromForm]
     private LoginDto? loginDto { get; set; } = new();
@@ -39,6 +42,10 @@
         if (loginDto is null)
             return;
 
-        await AuthenticationService.LoginAsync(loginDto);
+        var success = await _authenticationService.LoginAsync(loginDto);
+        if (success)
+        {
+            _navigationManager.NavigateTo("/", forceLoad: true);
+        }
     }
 }

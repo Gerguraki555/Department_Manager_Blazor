@@ -26,13 +26,20 @@
 @code {
 
     [Inject]
-    private IAuthenticationService AuthenticationService { get; set; } = default!;
+    private IAuthenticationService _authenticationService { get; set; } = default!;
+
+    [Inject]
+    NavigationManager _navigationManager { get; set; } = default!;
 
     [SupplyParameterFromForm]
     private RegisterDto? registerDto { get; set; } = new();
 
     private async Task RegisterAsync()
     {
-        await AuthenticationService.RegisterAsync(registerDto);
+        var result = await _authenticationService.RegisterAsync(registerDto);
+        if (result.Succeeded)
+        {
+            _navigationManager.NavigateTo("/login", forceLoad: true);
+        }
     }
 }

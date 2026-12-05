@@ -25,16 +25,11 @@
 </EditForm>
 @code {
 
-    private readonly IDepartmentUserService _departmentUserService;
+    [Inject]
+    private IDepartmentUserService _departmentUserService { get; set; } = default!;
 
-    public Register(
-    IDepartmentUserService departmentUserService
-    )
-    {
-        _departmentUserService = departmentUserService;
-    }
-
-    private RegisterDto registerDto = new();
+    [SupplyParameterFromForm]
+    private RegisterDto? registerDto { get; set; } = new();
 
     private async Task RegisterAsync()
     {

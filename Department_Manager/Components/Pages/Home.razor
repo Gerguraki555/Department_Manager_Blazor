@@ -1,7 +1,14 @@
 ﻿@page "/"
+@using Microsoft.AspNetCore.Components.Authorization
 
 <PageTitle>Home</PageTitle>
 
-<h1>Hello, world!</h1>
+<AuthorizeView>
+    <Authorized Context="auth">
+        <h1>@auth.User.Identity?.Name</h1>
 
-Welcome to your new app.
+        Welcome to your new app.
+    </Authorized>
+</AuthorizeView>
+
+

@@ -34,6 +34,9 @@ builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 //register Mappers
 builder.Services.AddScoped<IDepartmentUserMapper, DepartmentUserMapper>();
 
+//Add AddCascadingAuthenticationState
+builder.Services.AddCascadingAuthenticationState();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

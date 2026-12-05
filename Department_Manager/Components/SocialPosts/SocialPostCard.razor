@@ -1,0 +1,21 @@
+﻿@using DTO.SocialPost
+
+<div class="post-card">
+    <div class="post-header">
+
+        <div class="author-info">
+            <strong>@SocialPost.AuthorName</strong>
+            <span>@SocialPost.CreatedAt.ToLocalTime().ToString("yyyy. MM. dd. HH:mm")</span>
+        </div>
+    </div>
+
+    <div class="post-content">
+        @SocialPost.Text
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public SocialPostDto SocialPost { get; set; } = new();
+
+}

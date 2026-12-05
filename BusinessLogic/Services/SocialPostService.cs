@@ -31,5 +31,11 @@ namespace BusinessLogic.Services
 
             await _unitOfWork.SaveChangesAsync();
         }
+
+        public async Task<List<SocialPostDto>> GetAllSocialPosts()
+        {
+            var posts = _socialPostReadonlyRepository.All();
+            return posts.Select(post => _socialPostMapper.MapToDto(post)).ToList();
+        }
     }
 }

@@ -1,0 +1,21 @@
+﻿@using BusinessLogic.Services.Interfaces
+@using DTO.SocialPost
+<h3>Posts</h3>
+
+@foreach (var post in SocialPosts)
+{
+    <SocialPostCard SocialPost="post" />
+}
+
+@code {
+    [Inject]
+    private ISocialPostService _socialPostService { get; set; } = default!;
+
+    private List<SocialPostDto> SocialPosts = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var posts = await _socialPostService.GetAllSocialPosts();
+        SocialPosts = posts.OrderByDescending(p => p.CreatedAt).ToList();
+    }
+}

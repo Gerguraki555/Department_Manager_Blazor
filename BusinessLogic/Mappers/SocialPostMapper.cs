@@ -15,5 +15,15 @@ namespace BusinessLogic.Mappers
                 CreatedAt = DateTime.Now
             };
         }
+
+        public SocialPostDto MapToDto(SocialPost post)
+        {
+            return new SocialPostDto()
+            {
+                AuthorName = post.Author?.UserName,
+                Text = post.Text,
+                CreatedAt = post.CreatedAt
+            };
+        }
     }
 }

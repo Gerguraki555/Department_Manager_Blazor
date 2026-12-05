@@ -15,7 +15,7 @@
 
     <div style="display: flex; flex-direction: column; gap: 10px;">
 
-        <InputTextArea @bind-Value="addPostDto.Text" class="form-control" rows="10" />
+        <InputTextArea @bind-Value="addPostDto.Text" class="form-control" rows="5" />
 
         <button class="btn btn-primary" type="submit">
             Post
@@ -51,6 +51,8 @@
         if(addPostDto?.AuthorId != null && !string.IsNullOrEmpty(addPostDto.Text))
         {
             await _socialPostService.AddSocialPost(addPostDto);
+
+            _navigationManager.NavigateTo("/post", forceLoad: true);
         }
     }
 }

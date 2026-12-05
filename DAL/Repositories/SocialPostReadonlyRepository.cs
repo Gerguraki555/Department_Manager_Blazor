@@ -19,5 +19,10 @@ namespace Repositories.Repositories
             _dbContext = dbContext;
             SocialPosts = _dbContext.SocialPosts.AsNoTracking();
         }
+
+        public List<SocialPost> All()
+        {
+            return SocialPosts.ToList();
+        }
     }
 }

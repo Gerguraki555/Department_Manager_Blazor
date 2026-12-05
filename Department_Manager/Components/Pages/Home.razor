@@ -6,10 +6,11 @@
 
 <AuthorizeView>
     <Authorized Context="auth">
-        <h1>@auth.User.Identity?.Name</h1>
-
-        Welcome to your new app.
-        <PostSocialPost/>
+        <h1>User: @auth.User.Identity?.Name</h1>
+        <div style="display:flex; flex-direction:column; gap:20px;" >
+            <PostSocialPost />
+            <Posts />
+</div>
     </Authorized>
 </AuthorizeView>
 

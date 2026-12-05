@@ -6,5 +6,6 @@ namespace BusinessLogic.Mappers.Interfaces
     public interface ISocialPostMapper
     {
         SocialPost MapToNewPost(AddSocialPostDto dto);
+        SocialPostDto MapToDto(SocialPost post);
     }
 }

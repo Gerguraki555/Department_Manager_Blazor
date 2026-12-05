@@ -52,7 +52,7 @@
         {
             await _socialPostService.AddSocialPost(addPostDto);
 
-            _navigationManager.NavigateTo("/post", forceLoad: true);
+            _navigationManager.NavigateTo("/", forceLoad: true);
         }
     }
 }

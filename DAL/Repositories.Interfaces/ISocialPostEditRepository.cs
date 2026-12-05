@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Entities.PostsModule;
 
 namespace Repositories.Repositories.Interfaces
 {
     public interface ISocialPostEditRepository
     {
+        void AddPost(SocialPost socialPost);
     }
 }

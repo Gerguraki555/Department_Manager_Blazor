@@ -34,6 +34,7 @@ builder.Services.AddScoped<ISocialPostEditRepository, SocialPostEditRepository>(
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 
 //register Mappers
+builder.Services.AddScoped<ISocialPostMapper, SocialPostMapper>();
 builder.Services.AddScoped<IDepartmentUserMapper, DepartmentUserMapper>();
 
 //Add AddCascadingAuthenticationState

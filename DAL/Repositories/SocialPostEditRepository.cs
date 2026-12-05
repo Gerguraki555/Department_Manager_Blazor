@@ -16,5 +16,10 @@ namespace Repositories.Repositories
         {
             _dbContext = dbContext;
         }
+
+        public void AddPost(SocialPost socialPost)
+        {
+            _dbContext.Add(socialPost);
+        }
     }
 }

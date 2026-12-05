@@ -15,5 +15,6 @@ namespace Entities.SocialPostsModule
         public string DepartmentUserId { get; set; } = null!;
         public virtual DepartmentUser DepartmentUser { get; set; } = null!;
         public SocialPostReactionType ReactionType { get; set; }
+        public DateTimeOffset CreatedAt { get; set; }
     }
 }

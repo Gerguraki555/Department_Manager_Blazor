@@ -1,7 +1,9 @@
-﻿namespace BusinessLogic.Services.Interfaces
+﻿using DTO.SocialPost;
+
+namespace BusinessLogic.Services.Interfaces
 {
     public interface ISocialPostService
     {
-        public Task PostSocialPost();
+        Task AddSocialPost(AddSocialPostDto dto);
     }
 }

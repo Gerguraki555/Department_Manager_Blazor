@@ -17,6 +17,10 @@ namespace Data.Configuration
                 .WithMany(x => x.SocialPosts)
                 .HasForeignKey(x => x.AuthorId)
                 .IsRequired();
+
+            builder.HasMany(p => p.Likers)
+                .WithMany(c => c.LikedPosts)
+                .UsingEntity(j => j.ToTable("SocialPostLikers"));
         }
     }
 }

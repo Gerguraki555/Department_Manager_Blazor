@@ -5,9 +5,9 @@ namespace Entities.PostsModule
     public class SocialPost
     {
         public Guid Id { get; set; }
-        public Guid AuthorId { get; set;}
-        public DepartmentUser Author { get; set; } = null!;
+        public string AuthorId { get; set;} = null!;
+        public virtual DepartmentUser Author { get; set; } = null!;
+        public virtual List<DepartmentUser> Likers { get; set; } = [];
         public string Text { get; set; } = null!;
-        public int LikesCount { get; set; }
     }
 }

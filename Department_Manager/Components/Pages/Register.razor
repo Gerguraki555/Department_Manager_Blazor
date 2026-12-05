@@ -2,22 +2,23 @@
 @using BusinessLogic.Services.Interfaces
 @using DTO.UserManagement
 @attribute [StreamRendering]
+@rendermode InteractiveServer
 <h3>Regiter</h3>
 
 <EditForm FormName="RegisterForm" Model="@registerDto" OnValidSubmit="RegisterAsync">
 
 <div style="display: flex; flex-direction: column; gap: 10px;">
     Username:
-    <input @bind-value="registerDto.UserName"/>
+    <InputText @bind-value="registerDto.UserName"/>
 
     Email:
-        <input required type="email" @bind-value="registerDto.Email" />
+        <InputText required type="email" @bind-value="registerDto.Email" />
 
     Password:
-        <input required minlength="8" type="password" @bind-value="registerDto.Password" />
+        <InputText required minlength="8" type="password" @bind-value="registerDto.Password" />
 
     Confirm Password:
-        <input required minlength="8" type="password" @bind-value="registerDto.ConfirmPassword" />
+        <InputText required minlength="8" type="password" @bind-value="registerDto.ConfirmPassword" />
 
     <button class="btn btn-primary" type="submit">Register</button>
 </div>
@@ -26,7 +27,7 @@
 
     private readonly IDepartmentUserService _departmentUserService;
 
-    public Regiter(
+    public Register(
     IDepartmentUserService departmentUserService
     )
     {

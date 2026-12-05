@@ -1,10 +1,23 @@
+using Data.DbContext;
 using Department_Manager.Components;
+using Entities.UserModule;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+//Add Identity and DataBase connections
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is not found.");
+builder.Services.AddDbContext<IdentityUserDbContext>(options =>
+    options.UseSqlServer(connectionString).UseLazyLoadingProxies());
+
+builder.Services.AddIdentity<DepartmentUser, IdentityRole>()
+    .AddEntityFrameworkStores<IdentityUserDbContext>()
+    .AddDefaultTokenProviders();
 
 var app = builder.Build();
 
@@ -15,6 +28,7 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 app.UseHttpsRedirection();
 

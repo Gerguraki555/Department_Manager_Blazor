@@ -58,3 +58,17 @@ h1:focus {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
     text-align: start;
 }
+
+.remove-icon {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: all 0.2s ease;
+    margin-bottom:5px;
+}
+
+.remove-icon:hover {
+     opacity: 1;
+     transform: scale(1.15);
+}

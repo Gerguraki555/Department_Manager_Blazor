@@ -20,6 +20,8 @@ namespace BusinessLogic.Mappers
         {
             return new SocialPostDto()
             {
+                Id = post.Id,
+                AuthorId = post.AuthorId,
                 AuthorName = post.Author?.UserName,
                 Text = post.Text,
                 CreatedAt = post.CreatedAt

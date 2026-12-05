@@ -4,18 +4,25 @@
 
 @foreach (var post in SocialPosts)
 {
-    <SocialPostCard SocialPost="post" />
+    <SocialPostCard socialPost="post" currentUserId="@currentUserId" />
 }
 
 @code {
     [Inject]
     private ISocialPostService _socialPostService { get; set; } = default!;
 
+    [Inject]
+    private IAuthenticationService _authenticationService { get; set; } = default!;
+
     private List<SocialPostDto> SocialPosts = [];
+
+    private string currentUserId = string.Empty;
 
     protected override async Task OnInitializedAsync()
     {
         var posts = await _socialPostService.GetAllSocialPosts();
         SocialPosts = posts.OrderByDescending(p => p.CreatedAt).ToList();
+
+        currentUserId = await _authenticationService.GetCurrentUserId();
     }
 }

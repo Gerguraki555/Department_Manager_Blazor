@@ -1,21 +1,41 @@
-﻿@using DTO.SocialPost
+﻿@using BusinessLogic.Services.Interfaces
+@using DTO.SocialPost
 
 <div class="post-card">
     <div class="post-header">
 
         <div class="author-info">
-            <strong>@SocialPost.AuthorName</strong>
-            <span>@SocialPost.CreatedAt.ToLocalTime().ToString("yyyy. MM. dd. HH:mm")</span>
+            <strong>@socialPost.AuthorName</strong>
+            <span>@socialPost.CreatedAt.ToLocalTime().ToString("yyyy. MM. dd. HH:mm")</span>
+            @if (socialPost.AuthorId == currentUserId)
+            {
+                <img @onclick="ArchiveSocialPost" src="icons/remove.svg" alt="Archive" class="remove-icon" />
+            }
         </div>
     </div>
 
     <div class="post-content">
-        @SocialPost.Text
+        @socialPost.Text
     </div>
 </div>
 
 @code {
     [Parameter]
-    public SocialPostDto SocialPost { get; set; } = new();
+    public SocialPostDto socialPost { get; set; } = new();
 
+    [Parameter]
+    public string currentUserId { get; set; } = string.Empty;
+
+    [Inject]
+    private ISocialPostService _socialPostService { get; init; } = default!;
+
+    [Inject]
+    NavigationManager _navigationManager { get; init; } = default!;
+
+    private async Task ArchiveSocialPost()
+    {
+        await _socialPostService.ArchivePost(socialPost.Id);
+
+        _navigationManager.NavigateTo("/", forceLoad: true);
+    }
 }

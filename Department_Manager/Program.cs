@@ -1,3 +1,5 @@
+using BusinessLogic.Mappers;
+using BusinessLogic.Mappers.Interfaces;
 using BusinessLogic.Services;
 using BusinessLogic.Services.Interfaces;
 using Data.DbContext;
@@ -28,6 +30,9 @@ builder.Services.AddScoped<IUserEditRepository, UserEditRepository>();
 
 //Register Services
 builder.Services.AddScoped<IDepartmentUserService, DepartmentUserService>();
+
+//register Mappers
+builder.Services.AddScoped<IDepartmentUserMapper, DepartmentUserMapper>();
 
 var app = builder.Build();
 

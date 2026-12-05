@@ -20,5 +20,10 @@ namespace Repositories.Repositories
             _signInManager = signInManager;
             _userContext = userContext;
         }
+
+        public async Task<IdentityResult> RegisterAsync(DepartmentUser user)
+        {
+            return await _userManager.CreateAsync(user);
+        }
     }
 }

@@ -1,3 +1,5 @@
+using BusinessLogic.Services;
+using BusinessLogic.Services.Interfaces;
 using Data.DbContext;
 using Department_Manager.Components;
 using Entities.UserModule;
@@ -23,6 +25,9 @@ builder.Services.AddIdentity<DepartmentUser, IdentityRole>()
 
 //Register Repositories
 builder.Services.AddScoped<IUserEditRepository, UserEditRepository>();
+
+//Register Services
+builder.Services.AddScoped<IDepartmentUserService, DepartmentUserService>();
 
 var app = builder.Build();
 

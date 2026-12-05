@@ -1,5 +1,32 @@
-﻿<h3>Regiter</h3>
+﻿@page "/register"
+@using DTO.UserManagement
+@attribute [StreamRendering]
+<h3>Regiter</h3>
 
+<EditForm FormName="RegisterForm" Model="@registerDto" OnValidSubmit="RegisterAsync">
+
+<div style="display: flex; flex-direction: column; gap: 10px;">
+    Username:
+    <input @bind-value="registerDto.UserName"/>
+
+    Email:
+        <input required type="email" @bind-value="registerDto.Email" />
+
+    Password:
+        <input required minlength="8" type="password" @bind-value="registerDto.Password" />
+
+    Confirm Password:
+        <input required minlength="8" type="password" @bind-value="registerDto.ConfirmPassword" />
+
+    <button class="btn btn-primary" type="submit">Register</button>
+</div>
+</EditForm>
 @code {
 
+    private RegisterDto registerDto = new();
+
+    private async Task RegisterAsync()
+    {
+        
+    }
 }

@@ -16,5 +16,11 @@ namespace Core.Exceptions
 
         public static DepartmentManagerException DbException(Exception ex) =>
             new DepartmentManagerException($"DbException: {ex.Message}: {ex.InnerException}", statusCode: 500, innerException: ex);
+
+        public static DepartmentManagerException NoData() =>
+            new DepartmentManagerException("NoData", statusCode: 404);
+
+        public static DepartmentManagerException NoPermission() =>
+            new DepartmentManagerException("NoPermission", statusCode: 400);
     }
 }

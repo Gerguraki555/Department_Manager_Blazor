@@ -21,5 +21,10 @@ namespace Repositories.Repositories
         {
             _dbContext.Add(socialPost);
         }
+
+        public async Task<SocialPost?> GetAsync(Guid socialPostId)
+        {
+            return _dbContext.SocialPosts.FirstOrDefault(x => x.Id == socialPostId);
+        }
     }
 }

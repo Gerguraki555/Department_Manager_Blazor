@@ -1,0 +1,20 @@
+﻿using Data.DbContext;
+using Entities.PostsModule;
+using Repositories.Repositories.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Repositories.Repositories
+{
+    public class SocialPostEditRepository : ISocialPostEditRepository
+    {
+        public IdentityUserDbContext _dbContext;
+        public SocialPostEditRepository(
+            IdentityUserDbContext dbContext
+            )
+        {
+            _dbContext = dbContext;
+        }
+    }
+}

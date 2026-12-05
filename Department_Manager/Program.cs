@@ -27,6 +27,8 @@ builder.Services.AddIdentity<DepartmentUser, IdentityRole>()
 
 //Register Repositories
 builder.Services.AddScoped<IUserEditRepository, UserEditRepository>();
+builder.Services.AddScoped<ISocialPostReadonlyRepository, SocialPostReadonlyRepository>();
+builder.Services.AddScoped<ISocialPostEditRepository, SocialPostEditRepository>();
 
 //Register Services
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();

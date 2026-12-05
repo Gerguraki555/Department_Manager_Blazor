@@ -1,0 +1,37 @@
+﻿@page "/login"
+@using BusinessLogic.Services.Interfaces
+@using DTO.UserManagement
+@attribute [StreamRendering]
+@rendermode InteractiveServer
+<h3>Login</h3>
+
+<EditForm FormName="LoginForm" Model="@loginDto" OnValidSubmit="LoginAsync">
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+        Username:
+        <InputText @bind-value="loginDto.UserName" />
+
+        Password:
+        <InputText required minlength="8" type="password" @bind-value="loginDto.Password" />
+
+        <button class="btn btn-primary" type="submit">Login</button>
+    </div>
+</EditForm>
+@code {
+
+    private readonly IDepartmentUserService _departmentUserService;
+
+    public Login(
+    IDepartmentUserService departmentUserService
+    )
+    {
+        _departmentUserService = departmentUserService;
+    }
+
+    private LoginDto loginDto = new();
+
+    private async Task LoginAsync()
+    {
+        await _departmentUserService.LoginAsync(loginDto);
+    }
+}

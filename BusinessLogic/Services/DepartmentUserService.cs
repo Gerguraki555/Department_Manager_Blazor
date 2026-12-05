@@ -9,16 +9,22 @@ namespace BusinessLogic.Services
 {
     public class DepartmentUserService : IDepartmentUserService
     {
+        private readonly UserManager<DepartmentUser> _userManager;
+        private readonly SignInManager<DepartmentUser> _signInManager;
         private readonly IPasswordHasher<DepartmentUser> _passwordHasher;
         private readonly IUserEditRepository _userEditRepository;
         private readonly IDepartmentUserMapper _departmentUserMapper;
 
         public DepartmentUserService(
+            UserManager<DepartmentUser> userManager,
+            SignInManager<DepartmentUser> signInManager,
              IPasswordHasher<DepartmentUser> passwordHasher,
             IUserEditRepository userEditRepository,
             IDepartmentUserMapper departmentUserMapper
             )
         {
+            _userManager = userManager;
+            _signInManager = signInManager;
             _passwordHasher = passwordHasher;
             _userEditRepository = userEditRepository;
             _departmentUserMapper = departmentUserMapper;
@@ -27,8 +33,15 @@ namespace BusinessLogic.Services
         {
             var newUser = _departmentUserMapper.MapRegisterDtoToNewUser(dto);
             newUser.PasswordHash = _passwordHasher.HashPassword(newUser, dto.Password);
-            var result = await _userEditRepository.RegisterAsync(newUser);
-            return result;
+            return await _userManager.CreateAsync(newUser);
+        }
+
+        public async Task<bool> LoginAsync(LoginDto dto)
+        {
+            var user = await _userManager.FindByNameAsync(dto.UserName);
+            if (user == null) { return false; }
+            var result = await _signInManager.PasswordSignInAsync(user, dto.Password, true, true);
+            return result.Succeeded;
         }
     }
 }

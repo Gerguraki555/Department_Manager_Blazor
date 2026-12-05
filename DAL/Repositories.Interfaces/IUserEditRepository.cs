@@ -5,6 +5,5 @@ namespace Repositories.Repositories.Interfaces
 {
     public interface IUserEditRepository
     {
-        public Task<IdentityResult> RegisterAsync(DepartmentUser user);
     }
 }

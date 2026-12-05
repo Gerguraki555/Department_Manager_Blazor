@@ -8,6 +8,7 @@ namespace Data.Configuration
         {
             modelBuilder.ApplyConfiguration(new DepartmentUserConfiguration());
             modelBuilder.ApplyConfiguration(new SocialPostsConfiguration());
+            modelBuilder.ApplyConfiguration(new SocialPostsReactionsConfiguration());
             return modelBuilder;
         }
 

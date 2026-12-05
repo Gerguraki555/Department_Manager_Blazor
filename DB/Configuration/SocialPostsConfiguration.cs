@@ -12,15 +12,6 @@ namespace Data.Configuration
             builder.ToTable("SocialPosts");
 
             builder.HasKey(x => x.Id);
-
-            builder.HasOne(x => x.Author)
-                .WithMany(x => x.SocialPosts)
-                .HasForeignKey(x => x.AuthorId)
-                .IsRequired();
-
-            builder.HasMany(p => p.Likers)
-                .WithMany(c => c.LikedPosts)
-                .UsingEntity(j => j.ToTable("SocialPostLikers"));
         }
     }
 }

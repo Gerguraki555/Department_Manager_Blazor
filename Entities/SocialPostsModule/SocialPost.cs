@@ -1,4 +1,5 @@
-﻿using Entities.UserModule;
+﻿using Entities.SocialPostsModule;
+using Entities.UserModule;
 
 namespace Entities.PostsModule
 {
@@ -7,7 +8,7 @@ namespace Entities.PostsModule
         public Guid Id { get; set; }
         public string AuthorId { get; set;} = null!;
         public virtual DepartmentUser Author { get; set; } = null!;
-        public virtual List<DepartmentUser> Likers { get; set; } = [];
+        public virtual List<SocialPostReaction> Reactions { get; set; } = [];
         public string Text { get; set; } = null!;
     }
 }

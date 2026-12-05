@@ -3,6 +3,8 @@ using Department_Manager.Components;
 using Entities.UserModule;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Repositories.Repositories;
+using Repositories.Repositories.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +20,9 @@ builder.Services.AddDbContext<IdentityUserDbContext>(options =>
 builder.Services.AddIdentity<DepartmentUser, IdentityRole>()
     .AddEntityFrameworkStores<IdentityUserDbContext>()
     .AddDefaultTokenProviders();
+
+//Register Repositories
+builder.Services.AddScoped<IUserEditRepository, UserEditRepository>();
 
 var app = builder.Build();
 

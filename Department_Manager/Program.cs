@@ -2,6 +2,8 @@ using BusinessLogic.Mappers;
 using BusinessLogic.Mappers.Interfaces;
 using BusinessLogic.Services;
 using BusinessLogic.Services.Interfaces;
+using Data.Context;
+using Data.Context.Interfaces;
 using Data.DbContext;
 using Department_Manager.Components;
 using Entities.UserModule;
@@ -25,6 +27,9 @@ builder.Services.AddIdentity<DepartmentUser, IdentityRole>()
     .AddEntityFrameworkStores<IdentityUserDbContext>()
     .AddDefaultTokenProviders();
 
+//Register UnitofWork
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
 //Register Repositories
 builder.Services.AddScoped<IUserEditRepository, UserEditRepository>();
 builder.Services.AddScoped<ISocialPostReadonlyRepository, SocialPostReadonlyRepository>();
@@ -32,6 +37,7 @@ builder.Services.AddScoped<ISocialPostEditRepository, SocialPostEditRepository>(
 
 //Register Services
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
+builder.Services.AddScoped<ISocialPostService, SocialPostService>();
 
 //register Mappers
 builder.Services.AddScoped<ISocialPostMapper, SocialPostMapper>();

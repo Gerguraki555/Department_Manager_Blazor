@@ -26,13 +26,13 @@
 @code {
 
     [Inject]
-    private IDepartmentUserService _departmentUserService { get; set; } = default!;
+    private IAuthenticationService AuthenticationService { get; set; } = default!;
 
     [SupplyParameterFromForm]
     private RegisterDto? registerDto { get; set; } = new();
 
     private async Task RegisterAsync()
     {
-        await _departmentUserService.RegisterAsync(registerDto);
+        await AuthenticationService.RegisterAsync(registerDto);
     }
 }

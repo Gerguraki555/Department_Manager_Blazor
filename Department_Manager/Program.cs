@@ -29,7 +29,7 @@ builder.Services.AddIdentity<DepartmentUser, IdentityRole>()
 builder.Services.AddScoped<IUserEditRepository, UserEditRepository>();
 
 //Register Services
-builder.Services.AddScoped<IDepartmentUserService, DepartmentUserService>();
+builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 
 //register Mappers
 builder.Services.AddScoped<IDepartmentUserMapper, DepartmentUserMapper>();

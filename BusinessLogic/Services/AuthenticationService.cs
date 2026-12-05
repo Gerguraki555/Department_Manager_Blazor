@@ -7,7 +7,7 @@ using Repositories.Repositories.Interfaces;
 
 namespace BusinessLogic.Services
 {
-    public class DepartmentUserService : IDepartmentUserService
+    public class AuthenticationService : IAuthenticationService
     {
         private readonly UserManager<DepartmentUser> _userManager;
         private readonly SignInManager<DepartmentUser> _signInManager;
@@ -15,7 +15,7 @@ namespace BusinessLogic.Services
         private readonly IUserEditRepository _userEditRepository;
         private readonly IDepartmentUserMapper _departmentUserMapper;
 
-        public DepartmentUserService(
+        public AuthenticationService(
             UserManager<DepartmentUser> userManager,
             SignInManager<DepartmentUser> signInManager,
              IPasswordHasher<DepartmentUser> passwordHasher,

@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace BusinessLogic.Services.Interfaces
 {
-    public interface IDepartmentUserService
+    public interface IAuthenticationService
     {
         public Task<IdentityResult> RegisterAsync(RegisterDto dto);
         public Task<bool> LoginAsync(LoginDto dto);

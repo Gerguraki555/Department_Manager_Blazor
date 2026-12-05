@@ -29,7 +29,7 @@
 
 @code {
     [Inject]
-    private IDepartmentUserService DepartmentUserService { get; set; } = default!;
+    private IAuthenticationService AuthenticationService { get; set; } = default!;
 
     [SupplyParameterFromForm]
     private LoginDto? loginDto { get; set; } = new();
@@ -39,6 +39,6 @@
         if (loginDto is null)
             return;
 
-        await DepartmentUserService.LoginAsync(loginDto);
+        await AuthenticationService.LoginAsync(loginDto);
     }
 }

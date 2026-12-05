@@ -1,3 +1,9 @@
 <Solution>
+  <Project Path="BusinessLogic/BusinessLogic.csproj" />
+  <Project Path="Core/Core.csproj" />
+  <Project Path="DAL/Repositories.csproj" />
+  <Project Path="DB/Data.csproj" />
   <Project Path="Department_Manager/Department_Manager.csproj" />
+  <Project Path="DTO/DTO.csproj" />
+  <Project Path="Entities/Entities.csproj" />
 </Solution>

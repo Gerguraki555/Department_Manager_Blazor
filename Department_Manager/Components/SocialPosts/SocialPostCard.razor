@@ -1,4 +1,6 @@
-﻿@using BusinessLogic.Services.Interfaces
+﻿@rendermode InteractiveServer
+@using BusinessLogic.Services.Interfaces
+@using Core.Enums
 @using DTO.SocialPost
 
 <div class="post-card">
@@ -18,8 +20,8 @@
         @socialPost.Text
     </div>
     <div>
-        <img @onclick="ArchiveSocialPost" src="icons/like_empty.svg" alt="Like" class="post-icon" />
-        <img @onclick="ArchiveSocialPost" src="icons/dislike_empty.svg" alt="Dislike" class="post-icon" />
+        <img @onclick="ArchiveSocialPost" src="@GetReactionIcon(SocialPostReactionType.Like)" alt="Like" class="post-icon" />
+        <img @onclick="ArchiveSocialPost" src="@GetReactionIcon(SocialPostReactionType.Dislike)" alt="Dislike" class="post-icon" />
     </div>
 </div>
 
@@ -35,6 +37,19 @@
 
     [Inject]
     NavigationManager _navigationManager { get; init; } = default!;
+
+    private string GetReactionIcon(SocialPostReactionType reactionType)
+    {
+        switch (reactionType)
+        {
+            case SocialPostReactionType.Like:
+                return socialPost.Reactions.Any(x => x.DepartmentUserId == currentUserId) ? "icons/like_filled.svg" : "icons/like_empty.svg";
+            case SocialPostReactionType.Dislike:
+                return socialPost.Reactions.Any(x => x.DepartmentUserId == currentUserId) ? "icons/dislike_filled.svg" : "icons/dislike_empty.svg";
+            default:
+                return string.Empty;
+        }
+    }
 
     private async Task ArchiveSocialPost()
     {

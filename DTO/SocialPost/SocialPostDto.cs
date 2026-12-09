@@ -11,5 +11,6 @@ namespace DTO.SocialPost
         public string AuthorName { get; init; } = null!;
         public string Text { get; init; } = null!;
         public DateTimeOffset CreatedAt { get; init; }
+        public List<SocialPostReactionDto> Reactions { get; init; } = [];
     }
 }

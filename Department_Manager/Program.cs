@@ -30,10 +30,13 @@ builder.Services.AddIdentity<DepartmentUser, IdentityRole>()
 //Register UnitofWork
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
-//Register Repositories
+//Register Edit Repositories
 builder.Services.AddScoped<IUserEditRepository, UserEditRepository>();
-builder.Services.AddScoped<ISocialPostReadonlyRepository, SocialPostReadonlyRepository>();
 builder.Services.AddScoped<ISocialPostEditRepository, SocialPostEditRepository>();
+builder.Services.AddScoped<ISocialPostReactionEditRepository, SocialPostReactionEditRepository>();
+builder.Services.AddScoped<ISocialPostReadonlyRepository, SocialPostReadonlyRepository>();
+builder.Services.AddScoped<ISocialPostReactionReadonlyRepository, SocialPostReactionReadonlyRepository>();
+
 
 //Register Services
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
@@ -41,6 +44,7 @@ builder.Services.AddScoped<ISocialPostService, SocialPostService>();
 
 //register Mappers
 builder.Services.AddScoped<ISocialPostMapper, SocialPostMapper>();
+builder.Services.AddScoped<ISocialPostReactionMapper, SocialPostReactionMapper>();
 builder.Services.AddScoped<IDepartmentUserMapper, DepartmentUserMapper>();
 
 //Add AddCascadingAuthenticationState

@@ -6,6 +6,14 @@ namespace BusinessLogic.Mappers
 {
     public class SocialPostMapper : ISocialPostMapper
     {
+        private readonly ISocialPostReactionMapper _socialPostReactionMapper;
+
+        public SocialPostMapper(
+            ISocialPostReactionMapper socialPostReactionMapper
+            )
+        {
+            _socialPostReactionMapper = socialPostReactionMapper;
+        }
         public SocialPost MapToNewPost(AddSocialPostDto dto)
         {
             return new SocialPost()
@@ -24,7 +32,8 @@ namespace BusinessLogic.Mappers
                 AuthorId = post.AuthorId,
                 AuthorName = post.Author?.UserName,
                 Text = post.Text,
-                CreatedAt = post.CreatedAt
+                CreatedAt = post.CreatedAt,
+                Reactions = post.Reactions.Select(_socialPostReactionMapper.MapToDto).ToList()
             };
         }
     }

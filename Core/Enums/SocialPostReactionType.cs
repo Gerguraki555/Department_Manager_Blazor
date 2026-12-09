@@ -6,7 +6,8 @@ namespace Core.Enums
 {
     public enum SocialPostReactionType
     {
+        Nothing,
         Like,
-        Comment
+        Dislike
     }
 }

@@ -8,21 +8,26 @@ using System.Text;
 
 namespace Repositories.Repositories
 {
-    public class SocialPostReadonlyRepository : ISocialPostReadonlyRepository
+    public class SocialPostReadonlyRepository : GenericRepository<SocialPost>, ISocialPostReadonlyRepository
     {
         public IdentityUserDbContext _dbContext;
         private IQueryable<SocialPost> SocialPosts;
         public SocialPostReadonlyRepository(
             IdentityUserDbContext dbContext
-            )
+            ) : base(dbContext)
         {
             _dbContext = dbContext;
             SocialPosts = _dbContext.SocialPosts.AsNoTracking();
         }
 
-        public List<SocialPost> All()
+        public List<SocialPost> All(Func<IQueryable<SocialPost>, IQueryable<SocialPost>>? includes)
         {
-            return SocialPosts.ToList();
+            IQueryable<SocialPost> query = _dbContext.SocialPosts;
+
+            if (includes != null)
+                query = includes(query);
+
+            return query.ToList();
         }
     }
 }

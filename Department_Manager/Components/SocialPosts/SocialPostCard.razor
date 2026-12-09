@@ -55,9 +55,9 @@
         switch (reactionType)
         {
             case SocialPostReactionType.Like:
-                return socialPost.Reactions.Any(x => x.DepartmentUserId == currentUserId && x.ReactionType == SocialPostReactionType.Like) ? "icons/like_filled.svg" : "icons/like_empty.svg";
+                return socialPost.Reactions.Any(x => HasReaction(reactionType)) ? "icons/like_filled.svg" : "icons/like_empty.svg";
             case SocialPostReactionType.Dislike:
-                return socialPost.Reactions.Any(x => x.DepartmentUserId == currentUserId && x.ReactionType == SocialPostReactionType.Dislike) ? "icons/dislike_filled.svg" : "icons/dislike_empty.svg";
+                return socialPost.Reactions.Any(x => HasReaction(reactionType)) ? "icons/dislike_filled.svg" : "icons/dislike_empty.svg";
             default:
                 return string.Empty;
         }

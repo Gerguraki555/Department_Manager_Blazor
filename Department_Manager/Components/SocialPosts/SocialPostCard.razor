@@ -9,13 +9,17 @@
             <span>@socialPost.CreatedAt.ToLocalTime().ToString("yyyy. MM. dd. HH:mm")</span>
             @if (socialPost.AuthorId == currentUserId)
             {
-                <img @onclick="ArchiveSocialPost" src="icons/remove.svg" alt="Archive" class="remove-icon" />
+                <img @onclick="ArchiveSocialPost" src="icons/remove.svg" alt="Archive" class="post-icon" />
             }
         </div>
     </div>
 
     <div class="post-content">
         @socialPost.Text
+    </div>
+    <div>
+        <img @onclick="ArchiveSocialPost" src="icons/like_empty.svg" alt="Like" class="post-icon" />
+        <img @onclick="ArchiveSocialPost" src="icons/dislike_empty.svg" alt="Dislike" class="post-icon" />
     </div>
 </div>
 

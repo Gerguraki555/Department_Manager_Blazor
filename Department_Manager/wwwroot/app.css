@@ -59,7 +59,7 @@ h1:focus {
     text-align: start;
 }
 
-.remove-icon {
+.post-icon {
     width: 30px;
     height: 30px;
     cursor: pointer;
@@ -68,7 +68,7 @@ h1:focus {
     margin-bottom:5px;
 }
 
-.remove-icon:hover {
+.post-icon:hover {
      opacity: 1;
      transform: scale(1.15);
 }

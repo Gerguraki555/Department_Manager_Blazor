@@ -1,9 +1,11 @@
 ﻿using Data.DbContext;
 using Entities.PostsModule;
 using Microsoft.EntityFrameworkCore;
+using Repositories.Extensions;
 using Repositories.Repositories.Interfaces;
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Text;
 
 namespace Repositories.Repositories
@@ -20,12 +22,15 @@ namespace Repositories.Repositories
             SocialPosts = _dbContext.SocialPosts.AsNoTracking();
         }
 
-        public List<SocialPost> All(Func<IQueryable<SocialPost>, IQueryable<SocialPost>>? includes)
+        public List<SocialPost> All(Expression<Func<SocialPost, bool>>? filters, Func<IQueryable<SocialPost>, IQueryable<SocialPost>>? includes)
         {
             IQueryable<SocialPost> query = _dbContext.SocialPosts;
 
             if (includes != null)
                 query = includes(query);
+
+            if (filters != null)
+                query = query.ApplyFilters(new[] { filters });
 
             return query.ToList();
         }

@@ -49,6 +49,18 @@ namespace BusinessLogic.Services
         public async Task<List<SocialPostDto>> GetAllSocialPosts()
         {
             var posts = _socialPostReadonlyRepository.All(
+                filters: null,
+                includes: query => query.Include(x => x.Reactions)
+                );
+            return posts.Where(x => !x.Archived).Select(post => _socialPostMapper.MapToDto(post)).ToList();
+        }
+
+        public async Task<List<SocialPostDto>> GetMySocialPosts()
+        {
+            var currentUserId = await _authenticationService.GetCurrentUserId();
+
+            var posts = _socialPostReadonlyRepository.All(
+                filters: x => x.AuthorId == currentUserId,
                 includes: query => query.Include(x => x.Reactions)
                 );
             return posts.Where(x => !x.Archived).Select(post => _socialPostMapper.MapToDto(post)).ToList();

@@ -1,12 +1,13 @@
 ﻿using Entities.PostsModule;
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Text;
 
 namespace Repositories.Repositories.Interfaces
 {
     public interface ISocialPostReadonlyRepository
     {
-        List<SocialPost> All(Func<IQueryable<SocialPost>, IQueryable<SocialPost>>? includes);
+        public List<SocialPost> All(Expression<Func<SocialPost, bool>>? filters, Func<IQueryable<SocialPost>, IQueryable<SocialPost>>? includes);
     }
 }

@@ -1,0 +1,16 @@
+﻿@page "/myposts"
+@using Core.Enums
+@using Department_Manager.Components.SocialPosts
+@using Microsoft.AspNetCore.Components.Authorization
+
+<PageTitle>My Posts</PageTitle>
+
+<AuthorizeView>
+    <Authorized Context="auth">
+        <h1>User: @auth.User.Identity?.Name</h1>
+        <div style="display:flex; flex-direction:column; gap:20px;">
+            <PostSocialPost/>
+            <Posts postPageType="SocialPostPageType.MyPosts" />
+        </div>
+    </Authorized>
+</AuthorizeView>

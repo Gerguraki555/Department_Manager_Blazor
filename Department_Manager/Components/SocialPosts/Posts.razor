@@ -1,27 +1,34 @@
 ﻿@using BusinessLogic.Services.Interfaces
+@using Core.Enums
 @using DTO.SocialPost
 <h3>Posts</h3>
 
-@foreach (var post in SocialPosts)
+@foreach (var post in socialPosts)
 {
     <SocialPostCard socialPost="post" currentUserId="@currentUserId" />
 }
 
 @code {
+
+    [Parameter]
+    public SocialPostPageType postPageType { get; set; } = SocialPostPageType.AllPosts;
+
     [Inject]
     private ISocialPostService _socialPostService { get; set; } = default!;
 
     [Inject]
     private IAuthenticationService _authenticationService { get; set; } = default!;
 
-    private List<SocialPostDto> SocialPosts = [];
+    private List<SocialPostDto> socialPosts = [];
 
     private string currentUserId = string.Empty;
 
     protected override async Task OnInitializedAsync()
     {
-        var posts = await _socialPostService.GetAllSocialPosts();
-        SocialPosts = posts.OrderByDescending(p => p.CreatedAt).ToList();
+        var posts = postPageType == SocialPostPageType.MyPosts 
+        ? await _socialPostService.GetMySocialPosts() 
+        : await _socialPostService.GetAllSocialPosts();
+        socialPosts = posts.OrderByDescending(p => p.CreatedAt).ToList();
 
         currentUserId = await _authenticationService.GetCurrentUserId();
     }

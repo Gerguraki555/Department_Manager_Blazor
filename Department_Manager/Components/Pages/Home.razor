@@ -1,4 +1,5 @@
 ﻿@page "/"
+@using Core.Enums
 @using Department_Manager.Components.SocialPosts
 @using Microsoft.AspNetCore.Components.Authorization
 
@@ -8,8 +9,8 @@
     <Authorized Context="auth">
         <h1>User: @auth.User.Identity?.Name</h1>
         <div style="display:flex; flex-direction:column; gap:20px;" >
-            <PostSocialPost />
-            <Posts />
+            <PostSocialPost/>
+            <Posts postPageType="SocialPostPageType.AllPosts"/>
 </div>
     </Authorized>
 </AuthorizeView>

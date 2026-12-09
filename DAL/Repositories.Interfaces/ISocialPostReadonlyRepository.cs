@@ -7,6 +7,6 @@ namespace Repositories.Repositories.Interfaces
 {
     public interface ISocialPostReadonlyRepository
     {
-        public List<SocialPost> All();
+        List<SocialPost> All(Func<IQueryable<SocialPost>, IQueryable<SocialPost>>? includes);
     }
 }

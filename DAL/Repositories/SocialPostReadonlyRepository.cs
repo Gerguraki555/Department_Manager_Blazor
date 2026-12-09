@@ -20,9 +20,14 @@ namespace Repositories.Repositories
             SocialPosts = _dbContext.SocialPosts.AsNoTracking();
         }
 
-        public List<SocialPost> All()
+        public List<SocialPost> All(Func<IQueryable<SocialPost>, IQueryable<SocialPost>>? includes)
         {
-            return SocialPosts.ToList();
+            IQueryable<SocialPost> query = _dbContext.SocialPosts;
+
+            if (includes != null)
+                query = includes(query);
+
+            return query.ToList();
         }
     }
 }

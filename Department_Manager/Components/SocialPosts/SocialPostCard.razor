@@ -20,8 +20,8 @@
         @socialPost.Text
     </div>
     <div>
-        <img @onclick="ArchiveSocialPost" src="@GetReactionIcon(SocialPostReactionType.Like)" alt="Like" class="post-icon" />
-        <img @onclick="ArchiveSocialPost" src="@GetReactionIcon(SocialPostReactionType.Dislike)" alt="Dislike" class="post-icon" />
+        <img @onclick="async () => { await ReactSocialPost(HasReaction() ? SocialPostReactionType.Nothing : SocialPostReactionType.Like); }" src="@GetReactionIcon(SocialPostReactionType.Like)" alt="Like" class="post-icon" />
+        <img @onclick="async () => { await ReactSocialPost(HasReaction() ? SocialPostReactionType.Nothing : SocialPostReactionType.Dislike); }" src="@GetReactionIcon(SocialPostReactionType.Dislike)" alt="Dislike" class="post-icon" />
     </div>
 </div>
 
@@ -38,14 +38,19 @@
     [Inject]
     NavigationManager _navigationManager { get; init; } = default!;
 
+    private bool HasReaction()
+    {
+        return socialPost.Reactions.Any(x => x.DepartmentUserId == currentUserId && x.ReactionType != SocialPostReactionType.Nothing);
+    }
+
     private string GetReactionIcon(SocialPostReactionType reactionType)
     {
         switch (reactionType)
         {
             case SocialPostReactionType.Like:
-                return socialPost.Reactions.Any(x => x.DepartmentUserId == currentUserId) ? "icons/like_filled.svg" : "icons/like_empty.svg";
+                return socialPost.Reactions.Any(x => x.DepartmentUserId == currentUserId && x.ReactionType == SocialPostReactionType.Like) ? "icons/like_filled.svg" : "icons/like_empty.svg";
             case SocialPostReactionType.Dislike:
-                return socialPost.Reactions.Any(x => x.DepartmentUserId == currentUserId) ? "icons/dislike_filled.svg" : "icons/dislike_empty.svg";
+                return socialPost.Reactions.Any(x => x.DepartmentUserId == currentUserId && x.ReactionType == SocialPostReactionType.Dislike) ? "icons/dislike_filled.svg" : "icons/dislike_empty.svg";
             default:
                 return string.Empty;
         }
@@ -54,6 +59,13 @@
     private async Task ArchiveSocialPost()
     {
         await _socialPostService.ArchivePost(socialPost.Id);
+
+        _navigationManager.NavigateTo("/", forceLoad: true);
+    }
+
+    private async Task ReactSocialPost(SocialPostReactionType reactiontype)
+    {
+        await _socialPostService.ReactToPost(socialPost.Id, reactiontype);
 
         _navigationManager.NavigateTo("/", forceLoad: true);
     }

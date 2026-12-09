@@ -281,7 +281,7 @@ namespace Data.Migrations
             modelBuilder.Entity("Entities.PostsModule.SocialPost", b =>
                 {
                     b.HasOne("Entities.UserModule.DepartmentUser", "Author")
-                        .WithMany()
+                        .WithMany("SocialPosts")
                         .HasForeignKey("AuthorId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -367,6 +367,8 @@ namespace Data.Migrations
             modelBuilder.Entity("Entities.UserModule.DepartmentUser", b =>
                 {
                     b.Navigation("Reactions");
+
+                    b.Navigation("SocialPosts");
                 });
 #pragma warning restore 612, 618
         }

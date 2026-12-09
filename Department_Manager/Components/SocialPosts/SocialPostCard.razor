@@ -20,8 +20,10 @@
         @socialPost.Text
     </div>
     <div>
-        <img @onclick="async () => { await ReactSocialPost(HasReaction() ? SocialPostReactionType.Nothing : SocialPostReactionType.Like); }" src="@GetReactionIcon(SocialPostReactionType.Like)" alt="Like" class="post-icon" />
-        <img @onclick="async () => { await ReactSocialPost(HasReaction() ? SocialPostReactionType.Nothing : SocialPostReactionType.Dislike); }" src="@GetReactionIcon(SocialPostReactionType.Dislike)" alt="Dislike" class="post-icon" />
+        <img @onclick="async () => { await ReactSocialPost(HasReaction(SocialPostReactionType.Like) ? SocialPostReactionType.Nothing : SocialPostReactionType.Like); }" src="@GetReactionIcon(SocialPostReactionType.Like)" alt="Like" class="post-icon" />
+        @GetReactionsCount(SocialPostReactionType.Like)
+        <img @onclick="async () => { await ReactSocialPost(HasReaction(SocialPostReactionType.Dislike) ? SocialPostReactionType.Nothing : SocialPostReactionType.Dislike); }" src="@GetReactionIcon(SocialPostReactionType.Dislike)" alt="Dislike" class="post-icon" />
+        @GetReactionsCount(SocialPostReactionType.Dislike)
     </div>
 </div>
 
@@ -38,9 +40,14 @@
     [Inject]
     NavigationManager _navigationManager { get; init; } = default!;
 
-    private bool HasReaction()
+    private int GetReactionsCount(SocialPostReactionType reactionType)
     {
-        return socialPost.Reactions.Any(x => x.DepartmentUserId == currentUserId && x.ReactionType != SocialPostReactionType.Nothing);
+        return socialPost.Reactions.Where(x => x.ReactionType == reactionType).Count();
+    }
+
+    private bool HasReaction(SocialPostReactionType reactionType)
+    {
+        return socialPost.Reactions.Any(x => x.DepartmentUserId == currentUserId && x.ReactionType == reactionType);
     }
 
     private string GetReactionIcon(SocialPostReactionType reactionType)

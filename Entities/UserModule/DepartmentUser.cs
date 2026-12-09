@@ -6,6 +6,7 @@ namespace Entities.UserModule
 {
     public class DepartmentUser : IdentityUser
     {
+        public virtual List<SocialPost> SocialPosts { get; set; } = [];
         public virtual List<SocialPostReaction> Reactions { get; set; } = [];
     }
 }

@@ -12,6 +12,10 @@ namespace Data.Configuration
             builder.ToTable("SocialPosts");
 
             builder.HasKey(x => x.Id);
+
+            builder.HasOne(a => a.Author)
+                .WithMany(q => q.SocialPosts)
+                .HasForeignKey(a => a.AuthorId);
         }
     }
 }

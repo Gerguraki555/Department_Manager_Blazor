@@ -5,7 +5,7 @@
 @using DTO.UserManagement
 @using Microsoft.AspNetCore.Components.Authorization
 
-<h3>Take a Post</h3>
+<h3>Take a post</h3>
 
 <EditForm FormName="SocialPostForm"
           Model="@addPostDto"
@@ -15,7 +15,7 @@
 
     <div style="display: flex; flex-direction: column; gap: 10px;">
 
-        <InputTextArea @bind-Value="addPostDto.Text" class="form-control" rows="5" />
+        <InputTextArea @bind-Value="addPostDto.Text" class="form-control" rows="5" placeholder="Take a post..." />
 
         <button class="btn btn-primary" type="submit">
             Post

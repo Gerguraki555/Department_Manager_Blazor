@@ -4,19 +4,25 @@ using Repositories.Repositories.Interfaces;
 
 namespace Repositories.Repositories
 {
-    public class SocialPostReactionEditRepository : ISocialPostReactionEditRepository
+    public class SocialPostReactionEditRepository : GenericRepository<SocialPostReaction>, ISocialPostReactionEditRepository
     {
         public IdentityUserDbContext _dbContext;
         public SocialPostReactionEditRepository(
             IdentityUserDbContext dbContext
-            )
+            ) : base(dbContext)
         {
             _dbContext = dbContext;
         }
 
-        public async Task AddReaction(SocialPostReaction reaction)
+        public void Add(SocialPostReaction reaction)
         {
-            await _dbContext.SocialPostReactions.AddAsync(reaction);
+            _dbContext.SocialPostReactions.Add(reaction);
         }
+
+        public void Update(SocialPostReaction reaction)
+        {
+            _dbContext.SocialPostReactions.Update(reaction);
+        }
+
     }
 }

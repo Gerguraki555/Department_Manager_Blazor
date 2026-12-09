@@ -4,6 +4,7 @@ namespace Repositories.Repositories.Interfaces
 {
     public interface ISocialPostReactionEditRepository
     {
-        Task AddReaction(SocialPostReaction reaction);
+        void Add(SocialPostReaction reaction);
+        void Update(SocialPostReaction reaction);
     }
 }
